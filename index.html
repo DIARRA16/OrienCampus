@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>OrienCampus - Inscription</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(120deg,#00bfa5,#1de9b6); margin:0; color:#222;}
+    header{background:#00695c;color:#fff;padding:18px;text-align:center;}
+    .container{max-width:900px;margin:30px auto;padding:20px;display:flex;gap:30px;flex-wrap:wrap;justify-content:center;}
+    form{background:#fff;padding:24px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.12);width:360px;}
+    h2{color:#00695c;text-align:center;margin-top:0;}
+    label{display:block;margin:10px 0 6px;font-weight:600;}
+    input[type="text"],input[type="email"],select,textarea{width:100%;padding:10px;border:2px solid #e0f2f1;border-radius:6px;outline:none;}
+    input:focus,textarea:focus{border-color:#00bfa5;}
+    .row{display:flex;gap:10px;}
+    .note{font-size:13px;color:#00695c;margin-top:8px;text-align:center;}
+    button{width:100%;padding:12px;background:#00bfa5;border:none;color:#fff;border-radius:8px;font-weight:700;cursor:pointer;margin-top:12px;}
+    button:hover{filter:brightness(0.95);}
+    aside{width:420px;min-width:280px;background:rgba(255,255,255,0.9);padding:20px;border-radius:12px;}
+    a.big{display:inline-block;margin-top:8px;padding:10px 14px;background:#004d40;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;}
+    footer{background:#004d40;color:#fff;text-align:center;padding:12px;position:fixed;bottom:0;width:100%;}
+    .small{font-size:13px;color:#004d40;margin-top:6px;}
+    @media(max-width:800px){.container{padding:10px;flex-direction:column;align-items:center;} aside{width:100%} form{width:100%}}
+  </style>
+</head>
+<body>
+  <header><h1>OrienCampus</h1></header>
+
+  <div class="container">
+    <form action="save_user.php" method="POST" enctype="multipart/form-data">
+      <h2>Inscription</h2>
+
+      <label>Nom complet :</label>
+      <input type="text" name="nom" required>
+
+      <label>Email :</label>
+      <input type="email" name="email" required>
+
+      <label>Service souhaité :</label>
+      <input type="text" name="service" placeholder="Ex: Orientation, Bourse..." required>
+
+      <label>Envoyer un fichier (CV, lettre...)</label>
+      <input type="file" name="fichier">
+
+      <label>Message (optionnel)</label>
+      <textarea name="message" rows="3" placeholder="Laissez un message à l'administrateur..."></textarea>
+
+      <button type="submit">S'inscrire et envoyer</button>
+      <p class="note">Après inscription, tu peux utiliser la page "Accéder au chat" pour discuter avec l'administrateur.</p>
+    </form>
+
+    <aside>
+      <h3>Accès rapide</h3>
+      <p class="small"><strong>Déjà inscrit ?</strong> Accède à ton espace de discussion avec l'administrateur :</p>
+      <a class="big" href="chat_user.php">Accéder au chat</a>
+
+      <hr style="margin:14px 0;">
+      <p class="small"><strong>Administrateur :</strong> se connecter ici :</p>
+      <a class="big" href="admin_login.php">Espace Admin</a>
+
+      <hr style="margin:14px 0;">
+      <p class="small">Pied de page : 65 84 23 84</p>
+    </aside>
+  </div>
+
+  <footer>📞 65 84 23 84</footer>
+</body>
+</html>
